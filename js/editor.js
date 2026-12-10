@@ -159,7 +159,7 @@
         fi.addEventListener('input', () => { r.desbloqueoFecha = fi.value ? fi.value + 'T00:00:00' : ''; touch(); });
         const fecha = h('div', { class: 'grid', hidden: r._modo !== 'fecha' }, fld('Se abre el día', fi, 'Hasta esa fecha no se puede abrir'));
         c.append(h('div', { class: 'grid two' },
-          text(r, 'titulo', 'Título de la polaroid'), text(r, 'fecha', 'Fecha (en texto)', { ph: '14 de Febrero 2023' }),
+          text(r, 'titulo', 'Título de la polaroid'), text(r, 'fecha', 'Fecha (en texto)', { ph: '10 de Diciembre 2023' }),
           text(r, 'ubicacion', 'Lugar'),
           select(r, '_modo', 'Visibilidad', [['libre', 'Visible'], ['pregunta', 'Bloqueado con pregunta'], ['fecha', 'Bloqueado hasta una fecha']], { onChange: v => { r.bloqueado = v !== 'libre'; pregunta.hidden = v !== 'pregunta'; fecha.hidden = v !== 'fecha'; } }),
           photo(r, 'foto', 'Foto', { cls: 'full' }),
@@ -255,7 +255,7 @@
       text(e, 'tituloSeccion', 'Título', { cls: 'full' }),
       text(e, 'pista', 'Pista que ve ella', { help: 'Ej.: Día: XX-XX-XX · NO escribas aquí la contraseña' }),
       text(e, 'pistaExtra', 'Pista escrita a mano'),
-      lines(e, 'passwordsValidas', 'Contraseñas válidas', { rows: 6, cls: 'full', help: 'Una por línea · no importan mayúsculas, tildes, espacios ni símbolos (14/02/2023 = 14022023)' }),
+      lines(e, 'passwordsValidas', 'Contraseñas válidas', { rows: 6, cls: 'full', help: 'Una por línea · no importan mayúsculas, tildes, espacios ni símbolos (10/12/2023 = 10122023)' }),
       text(e, 'mensajeError', 'Mensaje si falla', { cls: 'full' }),
       text(e, 'tituloSecreto', 'Título de la carta', { cls: 'full' }),
       text(e, 'mensajeSecreto', 'Carta secreta', { area: true, rows: 7, cls: 'full' }),

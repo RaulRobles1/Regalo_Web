@@ -118,8 +118,23 @@ function openLetter(c) {
   if (!read.has(c.id)) { read.add(c.id); store.set('cartasLeidas', [...read]); renderLetters(); $$('#letters .reveal').forEach(e => e.classList.add('in')); }
 }
 
+/* ---------- Hoy es el aniversario ---------- */
+function renderToday() {
+  const start = new Date(CONFIG.pareja.fechaInicio), now = new Date(), hd = $('#header');
+  if (isNaN(start) || !hd || now.getMonth() !== start.getMonth() || now.getDate() !== start.getDate() || now.getFullYear() <= start.getFullYear()) return;
+  const n = now.getFullYear() - start.getFullYear();
+  hd.insertAdjacentHTML('afterbegin', `<div class="today"><b>¡Hoy hacemos ${n} año${n === 1 ? '' : 's'}!</b><span>${esc(start.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }))} · el día más nuestro</span></div>`);
+  const key = now.toDateString();
+  if (store.get('anivCelebrado', '') === key) return;
+  const wait = setInterval(() => {
+    if (document.getElementById('intro')) return;
+    clearInterval(wait); store.set('anivCelebrado', key);
+    setTimeout(() => FX.celebrate(3500), 700);
+  }, 400);
+}
+
 function renderMore() {
-  renderDaily(); renderJourney(); renderNumbers(); renderLetters();
+  renderToday(); renderDaily(); renderJourney(); renderNumbers(); renderLetters();
   const lb = $('#letters');
   if (lb) lb.addEventListener('click', e => {
     const b = e.target.closest('.env'); if (!b) return;

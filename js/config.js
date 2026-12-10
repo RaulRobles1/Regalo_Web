@@ -38,7 +38,7 @@ const CONFIG = {
     nombreElla: "Zayra",                    // ✏️ EDITA · su nombre (sale en el sobre y arriba)
     fotoPortada: "assets/fotos/bus.jpg",   // ✏️ EDITA · foto redonda de la portada ("" = sin foto)
     nombreEl: "Tu amor",                    // ✏️ EDITA · tu nombre: firma de la carta secreta
-    fechaInicio: "2023-02-14T00:00:00",     // ✏️ EDITA · día que empezasteis. Formato AAAA-MM-DDT00:00:00
+    fechaInicio: "2023-12-10T00:00:00",     // ✏️ EDITA · día que empezasteis (10 de diciembre de 2023). Formato AAAA-MM-DDT00:00:00
     telefonoWhatsapp: "34608832550",        // ✏️ EDITA · tu móvil con prefijo de país y SIN "+" (34 = España)
     tituloHeader: "¡Felices 3 años, mi amor! ❤️",   // título grande de la portada
     fraseHeader: "3 años creando los recuerdos más bonitos del mundo a tu lado 💙✨",  // frase bajo el título
@@ -231,7 +231,7 @@ const CONFIG = {
       "foto": "assets/fotos/pandas.jpg",
       "textoDetras": "Este recuerdo se abre solo cuando llegue el día... 💙",
       "bloqueado": true,
-      "desbloqueoFecha": "2027-02-14T00:00:00",
+      "desbloqueoFecha": "2027-12-10T00:00:00",
       "preguntaDesbloqueo": "",
       "respuestaCorrecta": ""
     }
@@ -295,7 +295,7 @@ const CONFIG = {
     titulo: "El gran quiz de nuestra historia",
     subtitulo: "¿Cuánto recordamos de lo nuestro? ❤️💙",
     preguntas: [
-      { pregunta: "¿Qué día empezamos a salir?", opciones: ["14 de febrero de 2023", "14 de marzo de 2023", "1 de enero de 2023", "14 de febrero de 2022"], correcta: 0, explicacion: "¡El mejor día de mi vida! 💙" },
+      { pregunta: "¿Qué día empezamos a salir?", opciones: ["10 de diciembre de 2023", "10 de noviembre de 2023", "1 de enero de 2023", "10 de diciembre de 2022"], correcta: 0, explicacion: "¡El mejor día de mi vida! 💙" },
       { pregunta: "¿Dónde fue nuestra primera cita?", opciones: ["En un parque", "En una cafetería", "En el cine", "En un restaurante"], correcta: 1, explicacion: "Qué nervios ❤️" },
       { pregunta: "¿Cuál es nuestra comida favorita para compartir?", opciones: ["Pizza", "Sushi", "Hamburguesas", "Pasta"], correcta: 0, explicacion: "Siempre pedimos de más 😄" },
       { pregunta: "¿En qué ciudad hicimos nuestra primera escapada?", opciones: ["Valencia", "Barcelona", "Sevilla", "Madrid"], correcta: 0, explicacion: "Arroz, playa y tú ✈️" },
@@ -384,7 +384,7 @@ const CONFIG = {
 
   /* ══════════════ 11. SECRETO · contraseña y carta (pestaña Secreto) ═══════
      La contraseña se compara SIN mayúsculas, tildes, espacios ni símbolos:
-     "14/02/2023" y "14022023" cuentan igual. Pon todas las variantes que aceptes.
+     "10/12/2023" y "10122023" cuentan igual. Pon todas las variantes que aceptes.
      ═══════════════════════════════════════════════════════════════════════════ */
   easterEgg: {
     tituloSeccion: "🔐 Tenemos un secreto guardado...",
@@ -393,7 +393,7 @@ const CONFIG = {
     labelInput: "Contraseña:",
     placeholder: "Escribe aquí la contraseña...",
     boton: "Abrir Secreto ❤️✨",
-    passwordsValidas: ["140223", "14022023", "14/02/2023", "14-02-2023", "14 de febrero", "14 de febrero de 2023", "14 de febrero del 2023"],   // ✏️ EDITA · contraseñas válidas
+    passwordsValidas: ["101223", "10122023", "10/12/2023", "10-12-2023", "10 de diciembre", "10 de diciembre de 2023", "10 de diciembre del 2023"],   // ✏️ EDITA · contraseñas válidas
     mensajeError: "¡Ups! Esa no es la contraseña mi amor... mira bien la pista, piensa en nuestro día 🥺💙",
     tituloSecreto: "❤️ ¡Desbloqueaste mi carta secreta! ❤️",
     mensajeSecreto: "Gracias por estos 3 años increíbles. Eres lo mejor que me ha pasado y quería dejarte este rincón secreto solo para nosotros...\n\nTe quiero hoy, mañana y siempre.",   // ✏️ EDITA · la carta
