@@ -159,6 +159,50 @@ const CONFIG = {
     },
     {
       "id": 10,
+      "fecha": "Solo para nosotros",
+      "titulo": "Por todas las veces prohibidas…",
+      "ubicacion": "",
+      "foto": "assets/fotos/cama.jpg",
+      "textoDetras": "Por todas las veces prohibidas…",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 11,
+      "fecha": "Valencia",
+      "titulo": "Valencia",
+      "ubicacion": "Valencia",
+      "foto": "assets/fotos/valencia.jpg",
+      "textoDetras": "Valencia.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 12,
+      "fecha": "Nuestro primer concierto",
+      "titulo": "Nuestro primer concierto 🎶",
+      "ubicacion": "",
+      "foto": "assets/fotos/concierto.jpg",
+      "textoDetras": "Nuestro primer concierto.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 13,
+      "fecha": "Valencia",
+      "titulo": "Valencia 2",
+      "ubicacion": "Valencia",
+      "foto": "assets/fotos/valencia2.jpg",
+      "textoDetras": "Valencia 2.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 14,
       "fecha": "Mirando al cielo",
       "titulo": "Nuestro primer eclipse 🌒",
       "ubicacion": "",
@@ -169,7 +213,7 @@ const CONFIG = {
       "respuestaCorrecta": ""
     },
     {
-      "id": 11,
+      "id": 15,
       "fecha": "El campamento",
       "titulo": "Lo divertido que fue el campamento",
       "ubicacion": "El campamento",
@@ -224,7 +268,7 @@ const CONFIG = {
         -0.3763
       ],
       "descripcion": "Valencia, y Valencia 2.",
-      "foto": ""
+      "foto": "assets/fotos/valencia2.jpg"
     }
   ],
 
@@ -444,6 +488,22 @@ const CONFIG = {
     {
       "foto": "assets/fotos/acueducto.jpg",
       "pie": "Segovia"
+    },
+    {
+      "foto": "assets/fotos/cama.jpg",
+      "pie": "Por todas las veces prohibidas…"
+    },
+    {
+      "foto": "assets/fotos/valencia.jpg",
+      "pie": "Valencia"
+    },
+    {
+      "foto": "assets/fotos/concierto.jpg",
+      "pie": "Nuestro primer concierto"
+    },
+    {
+      "foto": "assets/fotos/valencia2.jpg",
+      "pie": "Valencia 2"
     },
     {
       "foto": "assets/fotos/eclipse.jpg",
