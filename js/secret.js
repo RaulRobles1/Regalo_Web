@@ -48,7 +48,7 @@ function renderLetter(animate) {
       <h3>${esc(c.tituloSecreto)}</h3>
       <div class="polaroid rot-l washi-1"><span class="washi"></span><div class="photo">${img(c.fotoSecreta, 'Nuestra foto secreta')}</div></div>
       <p class="letter-text ${animate ? 'typing' : ''}" id="typed">${animate ? '' : esc(c.mensajeSecreto)}</p>
-      <p class="hand sign">Siempre tuyo, ${esc(p.nombreEl)} 💙</p>
+      <p class="hand sign">Siempre tuyo${p.nombreEl && p.nombreEl !== 'Tu amor' ? ', ' + esc(p.nombreEl) : ''} 💙</p>
       <div class="frame-row b">💙 🤍 💙 🤍 💙 🤍 💙</div>
     </div>`;
   if (!animate) return;

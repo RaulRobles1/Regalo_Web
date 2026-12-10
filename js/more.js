@@ -1,4 +1,4 @@
-/* Inicio: nota del día, recorrido del regalo y números · Cartas: «Abre cuando…» */
+/* Inicio: nota del día, recorrido del regalo y números */
 
 /* ---------- Nota del día ---------- */
 function renderDaily() {
@@ -20,8 +20,6 @@ function journeySteps() {
   const secret = store.get('secretOpen', false);
   const steps = [];
   if (locked.length) steps.push({ tab: 'historia', txt: 'Desbloquea los recuerdos secretos', done: locked.every(r => u.has(r.id)) });
-  if ((CONFIG.abreCuando || []).length) steps.push({ tab: 'cartas', txt: 'Abre una carta', done: store.get('cartasLeidas', []).length > 0 });
-  if ((CONFIG.razones || []).length) steps.push({ tab: 'cartas', txt: 'Saca una razón del bote', done: store.get('razonVista', false) });
   if (CONFIG.quiz) steps.push({ tab: 'juegos', go: 'sec-quiz', txt: 'Completa el quiz', done: store.get('quizBest', null) != null });
   if (CONFIG.memoria) steps.push({ tab: 'juegos', go: 'sec-memoria', txt: 'Encuentra todas las parejas', done: store.get('memoriaBest', null) != null });
   steps.push({ tab: 'juegos', go: 'sec-rasca', txt: 'Rasca el boleto', done: store.get('rascaVisto', false) });
@@ -78,6 +76,7 @@ function renderNumbers() {
   const items = [
     { valor: days, texto: 'días juntos' },
     { valor: Math.floor(days / 7), texto: 'fines de semana' },
+    { valor: Math.max(0, (calendarDiff(start, new Date()).years * 12) + calendarDiff(start, new Date()).months), texto: 'meses juntos' },
     { valor: days * 24, texto: 'horas a tu lado' }
   ].concat(CONFIG.numeros || []);
   box.innerHTML = items.map((it, i) => `<div class="num-card n${i % 2}"><b class="num-val" data-v="${esc(it.valor)}">${typeof it.valor === 'number' ? '0' : esc(it.valor)}</b><span>${esc(it.texto)}</span></div>`).join('');
@@ -91,31 +90,6 @@ function renderNumbers() {
     })(t0);
   });
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.3 }); io.observe(box); } else run();
-}
-
-/* ---------- Cartas «Abre cuando…» ---------- */
-function renderLetters() {
-  const box = $('#letters'), list = CONFIG.abreCuando || []; if (!box) return;
-  const read = new Set(store.get('cartasLeidas', []));
-  box.innerHTML = list.map((c, i) => `<button class="env ${read.has(c.id) ? 'read' : ''} reveal" data-id="${esc(c.id)}" style="--d:${i * 50}ms">
-      <span class="env-flap2" aria-hidden="true"></span>
-      <span class="env-emoji">${esc(c.emoji || '💌')}</span>
-      <span class="env-k">Abre cuando</span>
-      <span class="env-t">${esc(c.titulo)}</span>
-      <span class="env-state">${read.has(c.id) ? 'Leída' : 'Sin abrir'}</span>
-    </button>`).join('');
-  observeReveals();
-}
-
-function openLetter(c) {
-  openModal(`<div class="letter-paper">
-    <p class="lp-kicker">Abre cuando ${esc(c.titulo)}</p>
-    <div class="lp-emoji">${esc(c.emoji || '💌')}</div>
-    <div class="lp-body">${esc(c.texto)}</div>
-    <p class="hand lp-sign">${esc(CONFIG.pareja.nombreEl)}</p>
-  </div>`);
-  const read = new Set(store.get('cartasLeidas', []));
-  if (!read.has(c.id)) { read.add(c.id); store.set('cartasLeidas', [...read]); renderLetters(); $$('#letters .reveal').forEach(e => e.classList.add('in')); }
 }
 
 /* ---------- Hoy es el aniversario ---------- */
@@ -134,11 +108,6 @@ function renderToday() {
 }
 
 function renderMore() {
-  renderToday(); renderDaily(); renderJourney(); renderNumbers(); renderLetters();
-  const lb = $('#letters');
-  if (lb) lb.addEventListener('click', e => {
-    const b = e.target.closest('.env'); if (!b) return;
-    const c = (CONFIG.abreCuando || []).find(x => x.id === b.dataset.id); if (c) openLetter(c);
-  });
+  renderToday(); renderDaily(); renderJourney(); renderNumbers();
   document.addEventListener('regalo:cambio', e => { if (e.detail !== 'theme') renderJourney(); });
 }

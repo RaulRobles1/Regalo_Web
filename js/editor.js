@@ -189,10 +189,6 @@
     });
   });
 
-  section('🫙', 'Bote de razones', 'por qué la quieres', b => {
-    b.append(lines(S, 'razones', 'Razones', { rows: 9, help: 'Una por línea · añade todas las que quieras' }));
-  });
-
   section('💘', 'Quiz de la relación', 'preguntas y premio', b => {
     const q = S.quiz;
     b.append(h('div', { class: 'grid two' }, text(q, 'titulo', 'Título'), text(q, 'subtitulo', 'Subtítulo')));
@@ -229,17 +225,6 @@
       text(j, 'textoFallo', 'Mensaje si no llega', { cls: 'full', help: '{n} = aciertos necesarios' }),
       text(j, 'mensajeWhatsApp', 'Mensaje que te llega por WhatsApp', { area: true, rows: 2, cls: 'full', help: '{aciertos} y {tiros} se rellenan solos' }),
       photo(j, 'pelotaImg', 'Foto para la pelota (opcional)', { cls: 'full', help: 'Vacío = balón de baloncesto dibujado' })));
-  });
-
-  section('💌', 'Botón del amor', 'mensajes rápidos por WhatsApp', b => {
-    const m = S.mensajesRapidos;
-    b.append(h('div', { class: 'grid two' }, text(m, 'titulo', 'Título'), text(m, 'subtitulo', 'Subtítulo'), text(m, 'placeholder', 'Texto de la caja libre', { cls: 'full' })));
-    const box = h('div'); b.append(box);
-    repeater(box, m.botones, {
-      title: (x, i) => `${i + 1}. ${x.emoji || ''} ${x.label || ''}`, add: '➕ Añadir botón', max: 12,
-      make: () => ({ emoji: '💙', label: '', msg: '' }),
-      render: (c, x) => c.append(h('div', { class: 'grid two' }, text(x, 'emoji', 'Emoji'), text(x, 'label', 'Texto del botón'), text(x, 'msg', 'Mensaje que se envía', { area: true, rows: 2, cls: 'full' })))
-    });
   });
 
   section('✨', 'Rasca y gana', 'sorpresa oculta', b => {
@@ -293,17 +278,6 @@
         v.addEventListener('input', () => { const t = v.value.trim(); n.valor = t !== '' && isFinite(Number(t)) ? Number(t) : t; touch(); });
         c.append(h('div', { class: 'grid two' }, fld('Valor', v, 'Un número (se anima) o un texto corto como ∞'), text(n, 'texto', 'Qué significa', { ph: 'viajes juntos' })));
       }
-    });
-  });
-
-  section('✉️', 'Cartas «Abre cuando…»', 'pestaña Cartas', b => {
-    if (!S.abreCuando) S.abreCuando = [];
-    const box = h('div'); b.append(box);
-    repeater(box, S.abreCuando, {
-      title: (c, i) => `${i + 1}. ${c.emoji || ''} Abre cuando ${c.titulo || ''}`, add: '➕ Añadir carta',
-      make: arr => ({ id: 'carta-' + Date.now().toString(36), emoji: '💌', titulo: '', texto: '' }),
-      render: (c, x) => c.append(h('div', { class: 'grid two' }, text(x, 'emoji', 'Emoji del sello'), text(x, 'titulo', 'Abre cuando…', { ph: 'me eches de menos' }),
-        text(x, 'texto', 'Carta', { area: true, rows: 6, cls: 'full' })))
     });
   });
 

@@ -1,5 +1,5 @@
 /* Aplica js/config.local.js (creado por editor.html) por encima de js/config.js.
-   Los objetos se fusionan campo a campo; las listas (recuerdos, vales, razones…) se sustituyen enteras. */
+   Los objetos se fusionan campo a campo; las listas (recuerdos, álbum, preguntas…) se sustituyen enteras. */
 (function () {
   const L = window.CONFIG_LOCAL;
   if (!L || typeof L !== 'object') return;

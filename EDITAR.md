@@ -1,6 +1,6 @@
 # ✏️ Cómo editar tu regalo (guía rápida)
 
-Todo lo personal (nombres, fotos, textos, cartas, quiz, contraseña…) se cambia en **un solo sitio**. Tienes 3 formas, elige la que prefieras:
+Todo lo personal (nombres, fotos, textos, quiz, contraseña…) se cambia en **un solo sitio**. Tienes 3 formas, elige la que prefieras:
 
 | Forma | Para quién | Cómo |
 |---|---|---|
@@ -17,7 +17,6 @@ Todo lo personal (nombres, fotos, textos, cartas, quiz, contraseña…) se cambi
 |---|---|
 | 💙 Inicio | Contador, nota del día, **«Tu regalo»** (lista de sorpresas por descubrir y sorpresa final) y números |
 | 📸 Historia | Línea temporal de polaroids, mapa y álbum de fotos |
-| 💌 Cartas | Cartas «Abre cuando…», bote de razones y botón del amor |
 | 🎮 Juegos | Quiz, parejas (memoria) y rasca y gana |
 | 🔐 Secreto | Carta con contraseña y, al abrirla, el juego de la canasta |
 
@@ -50,19 +49,16 @@ Todo está en **`js/config.js`**. Está dividido en secciones numeradas (puedes 
 | Las polaroids (fotos, fechas, cartas de detrás) | `2. RECUERDOS` | `foto`, `fecha`, `titulo`, `ubicacion`, `textoDetras` |
 | Bloquear un recuerdo con pregunta o con fecha | `2. RECUERDOS` | `bloqueado`, `preguntaDesbloqueo`, `respuestaCorrecta`, `desbloqueoFecha` |
 | Lugares del mapa | `3. MAPA DE RECUERDOS` | `ciudad`, `coords` `[latitud, longitud]`, `descripcion`, `foto` |
-| Razones por las que la quiero | `4. BOTE DE RAZONES` | una frase por línea |
-| Preguntas del quiz y mensajes finales | `5. QUIZ DE LA RELACIÓN` | `preguntas`, `resultados`, `premio` |
-| El juego de la canasta (nº de tiros, premio, mensaje) | `6. JUEGO DE LA CANASTA` | `tiros`, `aciertosParaPremio`, `textoPremio`, `mensajeWhatsApp` |
-| Los botones de mensajes rápidos | `8. BOTÓN DEL AMOR` | `botones` |
-| La sorpresa del rasca y gana | `10. RASCA Y GANA` | `mensajeOculto` |
-| **Contraseña del secreto**, pista y carta | `11. SECRETO` | `passwordsValidas`, `pista`, `pistaExtra`, `mensajeSecreto`, `fotoSecreta` |
+| Preguntas del quiz y mensajes finales | `4. QUIZ DE LA RELACIÓN` | `preguntas`, `resultados`, `premio` |
+| El juego de la canasta (nº de tiros, premio, mensaje) | `5. JUEGO DE LA CANASTA` | `tiros`, `aciertosParaPremio`, `textoPremio`, `mensajeWhatsApp` |
+| La sorpresa del rasca y gana | `7. RASCA Y GANA` | `mensajeOculto` |
+| **Contraseña del secreto**, pista y carta | `8. SECRETO` | `passwordsValidas`, `pista`, `pistaExtra`, `mensajeSecreto`, `fotoSecreta` |
 | La foto redonda de la portada | `1. DATOS DE LA PAREJA` | `fotoPortada` (`""` = sin foto) |
-| Las fichas del juego de parejas | `9. PAREJAS` | `memoria.fichas` (emojis o fotos) |
-| Las fotos del álbum | `16. ÁLBUM` | `galeria`: `foto`, `pie` |
-| La nota que sale cada día en Inicio | `12. NOTA DEL DÍA` | `notasDelDia` (una frase por línea) |
-| Los números de «Nosotros en números» | `13. NOSOTROS EN NÚMEROS` | `numeros` (los días y horas se calculan solos) |
-| Las cartas «Abre cuando…» | `14. CARTAS «ABRE CUANDO…»` | `abreCuando`: `emoji`, `titulo`, `texto` |
-| El mensaje de la sorpresa final | `15. SORPRESA FINAL` | `final.mensaje`, `final.mensajeWhatsApp` |
+| Las fichas del juego de parejas | `6. PAREJAS` | `memoria.fichas` (emojis o fotos) |
+| Las fotos del álbum | `11. ÁLBUM` | `galeria`: `foto`, `pie` |
+| La nota que sale cada día en Inicio | `9. NOTA DEL DÍA` | `notasDelDia` (una frase por línea) |
+| Los números de «Nosotros en números» | `10. NOSOTROS EN NÚMEROS` | `numeros` (los días y horas se calculan solos) |
+| El mensaje de la sorpresa final | `12. SORPRESA FINAL` | `final.mensaje`, `final.mensajeWhatsApp` |
 | Colores, tamaños, animaciones | `css/` | (solo si quieres cambiar el diseño) |
 
 Reglas para no romper nada al editar a mano:

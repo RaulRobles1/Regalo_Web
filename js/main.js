@@ -7,10 +7,8 @@
   renderHeader();
   applyTheme();
   renderTimeline();
-  if (typeof renderJar === 'function') renderJar();
   if (typeof renderMore === 'function') renderMore();
   renderPlaces();
-  renderQuick();
   if (typeof renderPlay === 'function') renderPlay();
   if (typeof renderQuiz === 'function') renderQuiz();
   if (typeof renderGame === 'function') renderGame();

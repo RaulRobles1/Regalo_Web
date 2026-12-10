@@ -132,7 +132,7 @@ function applyTheme() {
 }
 
 /* ---------- Pestañas (el orden debe coincidir con el de la barra inferior) ---------- */
-const TABS = ['home', 'historia', 'cartas', 'juegos', 'secret'];
+const TABS = ['home', 'historia', 'juegos', 'secret'];
 function showTab(name) {
   const i = TABS.indexOf(name); if (i < 0) return;
   $$('.tab').forEach(t => t.classList.toggle('active', t.id === 'tab-' + name));

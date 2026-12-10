@@ -19,7 +19,7 @@ function renderScratch() {
         <canvas id="scratch-canvas" aria-label="Zona para rascar"></canvas>
         <canvas id="flake-canvas" aria-hidden="true"></canvas>
       </div>
-      <p class="tk-hint" id="tk-hint">${esc(c.textoPista || 'Rasque la zona plateada')}</p>
+      <p class="tk-hint" id="tk-hint">${esc(c.textoPista || 'Rasca la zona plateada')}</p>
       <div class="tk-after" id="tk-after" hidden>
         <button class="tk-btn" id="tk-wa" type="button">${esc(c.textoBoton || 'Avisar por WhatsApp')}</button>
         <button class="tk-link" id="tk-again" type="button">Rascar otra vez</button>
