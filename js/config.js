@@ -36,7 +36,7 @@ const CONFIG = {
   /* ══════════════ 1. DATOS DE LA PAREJA ═════════════════════════════════════ */
   pareja: {
     nombreElla: "Zayra",                    // ✏️ EDITA · su nombre (sale en el sobre y arriba)
-    fotoPortada: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600",   // ✏️ EDITA · foto redonda de la portada ("" = sin foto)
+    fotoPortada: "assets/fotos/bus.jpg",   // ✏️ EDITA · foto redonda de la portada ("" = sin foto)
     nombreEl: "Tu amor",                    // ✏️ EDITA · tu nombre: firma de la carta secreta
     fechaInicio: "2023-02-14T00:00:00",     // ✏️ EDITA · día que empezasteis. Formato AAAA-MM-DDT00:00:00
     telefonoWhatsapp: "34608832550",        // ✏️ EDITA · tu móvil con prefijo de país y SIN "+" (34 = España)
@@ -57,38 +57,139 @@ const CONFIG = {
      ═══════════════════════════════════════════════════════════════════════════ */
   recuerdosTimeline: [
     {
-      id: 1,                                        // número único, no repetir
-      fecha: "14 de Febrero 2023",                  // ✏️ EDITA · fecha en texto, la que quieras mostrar
-      titulo: "Donde empezó todo 💙",               // ✏️ EDITA · título de la polaroid
-      ubicacion: "Madrid",                          // ✏️ EDITA · lugar (sale en el sello de la postal)
-      foto: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600",   // ✏️ EDITA · foto → "assets/fotos/recuerdo1.jpg"
-      textoDetras: "Aquí va el texto largo que se ve al darle la vuelta a la Polaroid, escrito como si fuera una carta por detrás...\n\nCuenta aquí lo que sentiste ese día, lo que recuerdas, lo que te hizo reír.",  // ✏️ EDITA · carta de detrás
-      bloqueado: false,                             // false = visible · true = cápsula bloqueada
-      preguntaDesbloqueo: "",
-      respuestaCorrecta: ""
+      "id": 1,
+      "fecha": "El principio",
+      "titulo": "Tenerte en mi galería 📸",
+      "ubicacion": "",
+      "foto": "assets/fotos/colegio.jpg",
+      "textoDetras": "Siempre deseaba y desearé sacarte una foto, por lo que sea, por simplemente tenerte en mi galería.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
     },
     {
-      id: 2,
-      fecha: "Verano 2024",
-      titulo: "Nuestra escapada mágica ✈️❤️",
-      ubicacion: "Valencia",
-      foto: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600",    // ✏️ EDITA · foto
-      textoDetras: "Increíble aquel viaje, sobre todo cuando...",
-      bloqueado: true,                              // bloqueado por pregunta
-      preguntaDesbloqueo: "¿En qué ciudad nos comimos aquel arroz tan rico?",       // ✏️ EDITA · la pregunta
-      respuestaCorrecta: ["valencia"]               // ✏️ EDITA · respuesta(s) válida(s), sin importar mayúsculas ni tildes
+      "id": 2,
+      "fecha": "Mi pueblo",
+      "titulo": "En mi pueblo",
+      "ubicacion": "Mi pueblo",
+      "foto": "assets/fotos/parque.jpg",
+      "textoDetras": "En mi pueblo.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
     },
     {
-      id: 3,
-      fecha: "Nuestro próximo aniversario",
-      titulo: "Una sorpresa en el futuro ✨",
-      ubicacion: "Donde tú quieras",
-      foto: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600",    // ✏️ EDITA · foto
-      textoDetras: "Este recuerdo se abre solo cuando llegue el día... 💙",
-      bloqueado: true,                              // bloqueado por fecha
-      desbloqueoFecha: "2027-02-14T00:00:00",       // ✏️ EDITA · día en que se abre solo
-      preguntaDesbloqueo: "",
-      respuestaCorrecta: ""
+      "id": 3,
+      "fecha": "Mi favorita",
+      "titulo": "Una de mis favoritas",
+      "ubicacion": "",
+      "foto": "assets/fotos/merienda.jpg",
+      "textoDetras": "Una foto que para ti no. Pero para mí es una de mis favoritas, sin duda.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 4,
+      "fecha": "Villaviciosa",
+      "titulo": "Todas las veces de Villaviciosa",
+      "ubicacion": "Villaviciosa",
+      "foto": "assets/fotos/bus.jpg",
+      "textoDetras": "Todas las veces de Villaviciosa.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 5,
+      "fecha": "El zoo",
+      "titulo": "De cuando fuimos al zoo 🐘",
+      "ubicacion": "El zoo",
+      "foto": "assets/fotos/elefante.jpg",
+      "textoDetras": "De cuando fuimos al zoo.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 6,
+      "fecha": "Iguales iguales",
+      "titulo": "Nuestras sudaderas",
+      "ubicacion": "",
+      "foto": "assets/fotos/probador.jpg",
+      "textoDetras": "Con nuestras sudaderas iguales iguales.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 7,
+      "fecha": "El primer viaje",
+      "titulo": "Nuestro primer viajecillo ✈️",
+      "ubicacion": "",
+      "foto": "assets/fotos/cosmico.jpg",
+      "textoDetras": "Nuestro primer viajecillooo.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 8,
+      "fecha": "Para que lo sepas",
+      "titulo": "Eres preciosa",
+      "ubicacion": "",
+      "foto": "assets/fotos/restaurante.jpg",
+      "textoDetras": "No sé si te lo habré dicho alguna vez, pero eres preciosa.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 9,
+      "fecha": "Segovia",
+      "titulo": "Un viajecillo un poquiiito más largo",
+      "ubicacion": "Segovia",
+      "foto": "assets/fotos/acueducto.jpg",
+      "textoDetras": "De Segovia, un viajecillo un poquiiito más largo.",
+      "bloqueado": true,
+      "preguntaDesbloqueo": "¿A qué ciudad fue nuestro viajecillo un poquiiito más largo?",
+      "respuestaCorrecta": [
+        "segovia"
+      ]
+    },
+    {
+      "id": 10,
+      "fecha": "Mirando al cielo",
+      "titulo": "Nuestro primer eclipse 🌒",
+      "ubicacion": "",
+      "foto": "assets/fotos/eclipse.jpg",
+      "textoDetras": "Nuestro primer eclipseeeeee.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 11,
+      "fecha": "El campamento",
+      "titulo": "Lo divertido que fue el campamento",
+      "ubicacion": "El campamento",
+      "foto": "assets/fotos/espejo-beso.jpg",
+      "textoDetras": "Y lo divertido que fue el campamento.",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 99,
+      "fecha": "Nuestro próximo aniversario",
+      "titulo": "Una sorpresa en el futuro ✨",
+      "ubicacion": "Donde tú quieras",
+      "foto": "assets/fotos/pandas.jpg",
+      "textoDetras": "Este recuerdo se abre solo cuando llegue el día... 💙",
+      "bloqueado": true,
+      "desbloqueoFecha": "2027-02-14T00:00:00",
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
     }
   ],
 
@@ -99,16 +200,31 @@ const CONFIG = {
      ═══════════════════════════════════════════════════════════════════════════ */
   lugaresMapa: [
     {
-      ciudad: "Madrid 💙",                         // ✏️ EDITA · nombre del lugar
-      coords: [40.4168, -3.7038],                  // ✏️ EDITA · [latitud, longitud]
-      descripcion: "Nuestros paseos, risas y cenas favoritas.",   // ✏️ EDITA · nota romántica
-      foto: "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=600"    // ✏️ EDITA · foto → "assets/fotos/madrid.jpg"
+      "ciudad": "Segovia 💙",
+      "coords": [
+        40.9481,
+        -4.1184
+      ],
+      "descripcion": "Nuestro viajecillo un poquiiito más largo.",
+      "foto": "assets/fotos/acueducto.jpg"
     },
     {
-      ciudad: "Valencia ✈️",
-      coords: [39.4699, -0.3763],
-      descripcion: "Aquella escapada mágica con arroz y playa.",
-      foto: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600"
+      "ciudad": "Villaviciosa ❤️",
+      "coords": [
+        40.3576,
+        -3.9002
+      ],
+      "descripcion": "Todas las veces de Villaviciosa.",
+      "foto": "assets/fotos/bus.jpg"
+    },
+    {
+      "ciudad": "Valencia ✈️",
+      "coords": [
+        39.4699,
+        -0.3763
+      ],
+      "descripcion": "Valencia, y Valencia 2.",
+      "foto": ""
     }
   ],
 
@@ -200,7 +316,7 @@ const CONFIG = {
   memoria: {
     titulo: "Parejas",
     subtitulo: "Encuentra las parejas en los menos intentos posibles",
-    fichas: ["🌹", "✈️", "🍕", "🎬", "🏖️", "🎁"],        // ✏️ EDITA · emojis o fotos
+    fichas: ["assets/fotos/bus.jpg", "assets/fotos/elefante.jpg", "assets/fotos/panda.jpg", "assets/fotos/eclipse.jpg", "assets/fotos/cosmico.jpg", "assets/fotos/probador.jpg"],        // ✏️ EDITA · emojis o fotos
     mensajeFinal: "Todas las parejas encontradas. La mejor, la nuestra.",   // ✏️ EDITA
     mensajeWhatsApp: "He encontrado todas las parejas en {intentos} intentos 😎"
   },
@@ -237,7 +353,7 @@ const CONFIG = {
     mensajeError: "¡Ups! Esa no es la contraseña mi amor... mira bien la pista, piensa en nuestro día 🥺💙",
     tituloSecreto: "❤️ ¡Desbloqueaste mi carta secreta! ❤️",
     mensajeSecreto: "Gracias por estos 3 años increíbles. Eres lo mejor que me ha pasado y quería dejarte este rincón secreto solo para nosotros...\n\nTe quiero hoy, mañana y siempre.",   // ✏️ EDITA · la carta
-    fotoSecreta: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600"   // ✏️ EDITA · foto → "assets/fotos/secreta.jpg"
+    fotoSecreta: "assets/fotos/beso-luces.jpg"   // ✏️ EDITA · foto → "assets/fotos/secreta.jpg"
   },
 
 
@@ -284,11 +400,63 @@ const CONFIG = {
   /* ══════════════ 16. ÁLBUM (pestaña Historia) ══════════════════════════════
      Todas las fotos que quieras, con un pie opcional. Lista vacía [] = no se muestra.
      ═══════════════════════════════════════════════════════════════════════════ */
-  galeria: [                                    // ✏️ EDITA
-    { foto: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600", pie: "El principio" },
-    { foto: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600", pie: "Aquel verano" },
-    { foto: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600", pie: "" },
-    { foto: "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=600", pie: "Madrid" }
+  galeria: [
+    {
+      "foto": "assets/fotos/colegio.jpg",
+      "pie": "Tenerte en mi galería"
+    },
+    {
+      "foto": "assets/fotos/parque.jpg",
+      "pie": "En mi pueblo"
+    },
+    {
+      "foto": "assets/fotos/merienda.jpg",
+      "pie": "Una de mis favoritas"
+    },
+    {
+      "foto": "assets/fotos/bus.jpg",
+      "pie": "Villaviciosa"
+    },
+    {
+      "foto": "assets/fotos/elefante.jpg",
+      "pie": "El zoo"
+    },
+    {
+      "foto": "assets/fotos/probador.jpg",
+      "pie": "Sudaderas iguales iguales"
+    },
+    {
+      "foto": "assets/fotos/panda.jpg",
+      "pie": "Modo panda"
+    },
+    {
+      "foto": "assets/fotos/pandas.jpg",
+      "pie": "Los dos pandas"
+    },
+    {
+      "foto": "assets/fotos/cosmico.jpg",
+      "pie": "Nuestro primer viajecillo"
+    },
+    {
+      "foto": "assets/fotos/restaurante.jpg",
+      "pie": "Eres preciosa"
+    },
+    {
+      "foto": "assets/fotos/acueducto.jpg",
+      "pie": "Segovia"
+    },
+    {
+      "foto": "assets/fotos/eclipse.jpg",
+      "pie": "Nuestro primer eclipse"
+    },
+    {
+      "foto": "assets/fotos/beso-luces.jpg",
+      "pie": ""
+    },
+    {
+      "foto": "assets/fotos/espejo-beso.jpg",
+      "pie": "El campamento"
+    }
   ],
 
 

@@ -32,7 +32,7 @@ function openMemory(r) {
         </div>
         <div class="face back">
           <span class="corner c-tl">💙</span><span class="corner c-tr">❤️</span><span class="corner c-bl">❤️</span><span class="corner c-br">💙</span>
-          <div class="postmark hand">📍 ${esc(r.ubicacion)} · ${esc(r.fecha)}</div>
+          <div class="postmark hand">${r.ubicacion ? '📍 ' + esc(r.ubicacion) + (r.fecha ? ' · ' : '') : ''}${esc(r.fecha)}</div>
           <h3 class="back-title">${esc(r.titulo)}</h3>
           <p class="back-text">${esc(r.textoDetras)}</p>
         </div>
