@@ -13,7 +13,7 @@ function renderTimeline() {
            aria-label="${locked ? 'Recuerdo bloqueado' : esc(r.titulo)}">
         <span class="washi"></span>
         <div class="photo">${locked ? cover : img(r.foto, r.titulo)}</div>
-        <p class="hand date">${esc(r.fecha)}</p>
+        ${r.fecha ? `<p class="hand date">${esc(r.fecha)}</p>` : ''}
         <h3 class="hand title">${locked ? 'Recuerdo secreto 🔒' : esc(r.titulo)}</h3>
         ${locked ? '' : '<button class="btn btn-sm" type="button">Leer recuerdo 💙</button>'}
       </div>
@@ -23,16 +23,23 @@ function renderTimeline() {
 }
 
 function openMemory(r) {
+  const front = `<div class="face front">
+          <div class="photo">${img(r.foto, r.titulo)}</div>
+          <div class="cap">${r.fecha ? `<p class="hand date">${esc(r.fecha)}</p>` : ''}<p class="hand title">${esc(r.titulo)}</p></div>
+        </div>`;
+  // Sin texto detrás: se enseña solo la foto, sin darle la vuelta
+  if (!String(r.textoDetras || '').trim()) {
+    openModal(`<div class="flip single"><div class="flip-inner">${front}</div></div>`);
+    return;
+  }
+  const stamp = [r.ubicacion ? '📍 ' + esc(r.ubicacion) : '', r.fecha ? esc(r.fecha) : ''].filter(Boolean).join(' · ');
   openModal(`
     <div class="flip" id="flip">
       <div class="flip-inner">
-        <div class="face front">
-          <div class="photo">${img(r.foto, r.titulo)}</div>
-          <div class="cap"><p class="hand date">${esc(r.fecha)}</p><p class="hand title">${esc(r.titulo)}</p></div>
-        </div>
+        ${front}
         <div class="face back">
           <span class="corner c-tl">💙</span><span class="corner c-tr">❤️</span><span class="corner c-bl">❤️</span><span class="corner c-br">💙</span>
-          <div class="postmark hand">${r.ubicacion ? '📍 ' + esc(r.ubicacion) + (r.fecha ? ' · ' : '') : ''}${esc(r.fecha)}</div>
+          ${stamp ? `<div class="postmark hand">${stamp}</div>` : ''}
           <h3 class="back-title">${esc(r.titulo)}</h3>
           <p class="back-text">${esc(r.textoDetras)}</p>
         </div>

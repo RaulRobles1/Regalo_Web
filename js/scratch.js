@@ -6,15 +6,15 @@ function renderScratch() {
   $('#scratch-title').textContent = c.titulo;
   const d = String(CONFIG.pareja.fechaInicio || '');
   const serial = /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(8, 10) + d.slice(5, 7) + d.slice(2, 4) : '101223';
-  const msg = String(c.mensajeOculto || '');
+  const msg = String(c.mensajeOculto || ''), pic = c.imagenSorpresa || '';
   box.innerHTML = `
     <div class="tk">
       <div class="tk-head"><span class="tk-logo">RASCA Y GANA</span><span class="tk-no">N.º ${esc(serial)}</span></div>
       <div class="tk-edition">EDICIÓN ANIVERSARIO</div>
-      <div class="tk-area" id="scratch-frame">
-        <div class="tk-prize" id="tk-prize">
-          <div class="tk-label">PREMIO</div>
-          <p class="tk-msg" style="font-size:${msg.length > 130 ? '1.05rem' : msg.length > 95 ? '1.2rem' : '1.4rem'}">${esc(msg)}</p>
+      <div class="tk-area ${pic ? 'has-img' : ''}" id="scratch-frame">
+        <div class="tk-prize ${pic ? 'has-img' : ''}" id="tk-prize">
+          ${pic ? `<p class="tk-msg tk-msg-sm">${esc(msg)}</p><img class="tk-img" id="tk-img" src="${esc(pic)}" alt="Tu sorpresa">`
+                : `<div class="tk-label">PREMIO</div><p class="tk-msg" style="font-size:${msg.length > 130 ? '1.05rem' : msg.length > 95 ? '1.2rem' : '1.4rem'}">${esc(msg)}</p>`}
         </div>
         <canvas id="scratch-canvas" aria-label="Zona para rascar"></canvas>
         <canvas id="flake-canvas" aria-hidden="true"></canvas>
@@ -22,13 +22,26 @@ function renderScratch() {
       <p class="tk-hint" id="tk-hint">${esc(c.textoPista || 'Rasca la zona plateada')}</p>
       <div class="tk-after" id="tk-after" hidden>
         <button class="tk-btn" id="tk-wa" type="button">${esc(c.textoBoton || 'Avisar por WhatsApp')}</button>
+        ${pic ? '<button class="tk-link" id="tk-view" type="button">Ver la entrada en grande y guardarla</button>' : ''}
         <button class="tk-link" id="tk-again" type="button">Rascar otra vez</button>
       </div>
       <div class="tk-foot"><div class="tk-barcode" aria-hidden="true"></div><span class="tk-code">${esc(serial)} 0031 7 4421</span></div>
     </div>`;
   $('#tk-wa').addEventListener('click', () => openWA(c.mensajeWhatsApp || 'Hola, ya he rascado el boleto.'));
   $('#tk-again').addEventListener('click', () => renderScratch());
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => initScratch(c));
+  if (pic) {
+    const im = $('#tk-img');
+    im.addEventListener('click', () => { if ($('#scratch-frame').classList.contains('done')) viewPrize(pic); });
+    $('#tk-view').addEventListener('click', () => viewPrize(pic));
+  }
+  const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  const imgReady = !pic ? Promise.resolve() : new Promise(res => { const im = $('#tk-img'); if (im.complete) res(); else { im.addEventListener('load', res); im.addEventListener('error', res); } });
+  Promise.all([fonts, imgReady]).then(() => initScratch(c));
+}
+
+/* La sorpresa en grande, con opción de guardarla */
+function viewPrize(src) {
+  openModal(`<div class="prize-view"><img src="${esc(src)}" alt="Tu sorpresa"><a class="btn btn-red" href="${esc(src)}" download="mi-sorpresa.jpg">Guardar ⬇️</a></div>`);
 }
 
 /* ---------- estado final: premio visible ---------- */

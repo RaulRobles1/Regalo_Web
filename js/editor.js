@@ -169,26 +169,6 @@
     });
   });
 
-  section('📍', 'Mapa de recuerdos', 'lugares con foto y nota', b => {
-    const box = h('div'); b.append(box);
-    repeater(box, S.lugaresMapa, {
-      title: (l, i) => `${i + 1}. ${l.ciudad || 'Lugar'}`, add: '➕ Añadir lugar',
-      make: () => ({ ciudad: 'Nuevo lugar 💙', coords: [40.4168, -3.7038], descripcion: '', foto: '' }),
-      render: (c, l) => {
-        const lat = h('input', { type: 'number', step: 'any' }), lng = h('input', { type: 'number', step: 'any' });
-        lat.value = l.coords[0]; lng.value = l.coords[1];
-        const upd = () => { l.coords = [parseFloat(lat.value), parseFloat(lng.value)]; touch(); };
-        lat.addEventListener('input', upd); lng.addEventListener('input', upd);
-        c.append(h('div', { class: 'grid two' },
-          text(l, 'ciudad', 'Nombre del lugar'),
-          h('div', { class: 'fld' }, h('label', {}, 'Coordenadas'), h('div', { class: 'grid two' }, lat, lng),
-            h('span', { class: 'help' }, 'En Google Maps: clic derecho sobre el sitio → copia el primer número (latitud) y el segundo (longitud).')),
-          text(l, 'descripcion', 'Nota romántica', { area: true, cls: 'full' }),
-          photo(l, 'foto', 'Foto', { cls: 'full' })));
-      }
-    });
-  });
-
   section('💘', 'Quiz de la relación', 'preguntas y premio', b => {
     const q = S.quiz;
     b.append(h('div', { class: 'grid two' }, text(q, 'titulo', 'Título'), text(q, 'subtitulo', 'Subtítulo')));
@@ -229,7 +209,8 @@
 
   section('✨', 'Rasca y gana', 'sorpresa oculta', b => {
     const r = S.rascaYGana;
-    b.append(h('div', { class: 'grid' }, text(r, 'titulo', 'Título'), text(r, 'textoCapa', 'Texto sobre la lámina'), text(r, 'mensajeOculto', 'Sorpresa oculta', { area: true, rows: 3 }),
+    b.append(h('div', { class: 'grid' }, text(r, 'titulo', 'Título'), text(r, 'textoCapa', 'Texto sobre la lámina'), text(r, 'mensajeOculto', 'Texto de la sorpresa', { area: true, rows: 2 }),
+      photo(r, 'imagenSorpresa', 'Imagen que se descubre al rascar', { help: 'Vacío = solo el texto. Se puede tocar para verla grande y guardarla.' }),
       text(r, 'textoPista', 'Texto bajo el boleto'), text(r, 'textoBoton', 'Botón al descubrir la sorpresa'),
       text(r, 'mensajeWhatsApp', 'Mensaje de WhatsApp al descubrirla', { area: true, rows: 2 })));
   });
@@ -335,7 +316,6 @@
       delete r._modo;
     });
     s.quiz.preguntas.forEach(p => { p.correcta = Number(p.correcta) || 0; p.opciones = p.opciones.map(o => String(o)); });
-    s.lugaresMapa.forEach(l => { l.coords = l.coords.map(Number); });
     s.juego.tiros = Number(s.juego.tiros) || 5; s.juego.aciertosParaPremio = Math.min(Number(s.juego.aciertosParaPremio) || s.juego.tiros, s.juego.tiros);
     return s;
   }

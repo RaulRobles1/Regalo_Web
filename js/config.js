@@ -3,13 +3,12 @@
    ║  El resto de archivos solo leen de este objeto: no hace falta tocarlos.   ║
    ╠══════════════════════════════════════════════════════════════════════════╣
    ║  ÍNDICE                                                                   ║
-   ║   0. Fotos (cómo ponerlas)        7. Rasca y gana                         ║
-   ║   1. Datos de la pareja           8. Secreto (contraseña y carta)         ║
-   ║   2. Recuerdos (línea temporal)   9. Nota del día                         ║
-   ║   3. Mapa de recuerdos           10. Nosotros en números                  ║
-   ║   4. Quiz de la relación         11. Álbum de fotos                       ║
-   ║   5. Juego de la canasta         12. Sorpresa final                       ║
-   ║   6. Parejas (juego de memoria)                                           ║
+   ║   0. Fotos (cómo ponerlas)        6. Rasca y gana                         ║
+   ║   1. Datos de la pareja           7. Secreto (contraseña y carta)         ║
+   ║   2. Recuerdos (línea temporal)   8. Nota del día                         ║
+   ║   3. Quiz de la relación          9. Nosotros en números                  ║
+   ║   4. Juego de la canasta         10. Álbum de fotos                       ║
+   ║   5. Parejas (juego de memoria)  11. Sorpresa final                       ║
    ╠══════════════════════════════════════════════════════════════════════════╣
    ║  REGLAS RÁPIDAS                                                           ║
    ║   · Los textos van entre comillas "así".  Cuidado con borrar comas o      ║
@@ -37,7 +36,7 @@ const CONFIG = {
   pareja: {
     nombreElla: "Zayra",                    // ✏️ EDITA · su nombre (sale en el sobre y arriba)
     fotoPortada: "assets/fotos/bus.jpg",   // ✏️ EDITA · foto redonda de la portada ("" = sin foto)
-    nombreEl: "Tu amor",                    // ✏️ EDITA · tu nombre: firma de la carta secreta
+    nombreEl: "Raúl",                    // ✏️ EDITA · tu nombre: firma de la carta secreta
     fechaInicio: "2023-12-10T00:00:00",     // ✏️ EDITA · día que empezasteis (10 de diciembre de 2023). Formato AAAA-MM-DDT00:00:00
     telefonoWhatsapp: "34608832550",        // ✏️ EDITA · tu móvil con prefijo de país y SIN "+" (34 = España)
     tituloHeader: "¡Felices 3 años, mi amor! ❤️",   // título grande de la portada
@@ -58,7 +57,7 @@ const CONFIG = {
   recuerdosTimeline: [
     {
       "id": 1,
-      "fecha": "El principio",
+      "fecha": "",
       "titulo": "Tenerte en mi galería 📸",
       "ubicacion": "",
       "foto": "assets/fotos/colegio.jpg",
@@ -69,18 +68,7 @@ const CONFIG = {
     },
     {
       "id": 2,
-      "fecha": "Mi pueblo",
-      "titulo": "En mi pueblo",
-      "ubicacion": "",
-      "foto": "assets/fotos/parque.jpg",
-      "textoDetras": "En mi pueblo.",
-      "bloqueado": false,
-      "preguntaDesbloqueo": "",
-      "respuestaCorrecta": ""
-    },
-    {
-      "id": 3,
-      "fecha": "Mi favorita",
+      "fecha": "",
       "titulo": "Una de mis favoritas",
       "ubicacion": "",
       "foto": "assets/fotos/merienda.jpg",
@@ -90,52 +78,52 @@ const CONFIG = {
       "respuestaCorrecta": ""
     },
     {
-      "id": 4,
-      "fecha": "Villaviciosa",
+      "id": 3,
+      "fecha": "",
       "titulo": "Todas las veces de Villaviciosa",
       "ubicacion": "",
       "foto": "assets/fotos/bus.jpg",
-      "textoDetras": "Todas las veces de Villaviciosa.",
+      "textoDetras": "",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 4,
+      "fecha": "",
+      "titulo": "De cuando fuimos al zoo 🐘",
+      "ubicacion": "",
+      "foto": "assets/fotos/elefante.jpg",
+      "textoDetras": "",
       "bloqueado": false,
       "preguntaDesbloqueo": "",
       "respuestaCorrecta": ""
     },
     {
       "id": 5,
-      "fecha": "El zoo",
-      "titulo": "De cuando fuimos al zoo 🐘",
+      "fecha": "",
+      "titulo": "Nuestras sudaderas",
       "ubicacion": "",
-      "foto": "assets/fotos/elefante.jpg",
-      "textoDetras": "De cuando fuimos al zoo.",
+      "foto": "assets/fotos/probador.jpg",
+      "textoDetras": "",
       "bloqueado": false,
       "preguntaDesbloqueo": "",
       "respuestaCorrecta": ""
     },
     {
       "id": 6,
-      "fecha": "Iguales iguales",
-      "titulo": "Nuestras sudaderas",
+      "fecha": "",
+      "titulo": "Nuestro primer viajecillo ✈️",
       "ubicacion": "",
-      "foto": "assets/fotos/probador.jpg",
-      "textoDetras": "Con nuestras sudaderas iguales iguales.",
+      "foto": "assets/fotos/cosmico.jpg",
+      "textoDetras": "",
       "bloqueado": false,
       "preguntaDesbloqueo": "",
       "respuestaCorrecta": ""
     },
     {
       "id": 7,
-      "fecha": "El primer viaje",
-      "titulo": "Nuestro primer viajecillo ✈️",
-      "ubicacion": "",
-      "foto": "assets/fotos/cosmico.jpg",
-      "textoDetras": "Nuestro primer viajecillo.",
-      "bloqueado": false,
-      "preguntaDesbloqueo": "",
-      "respuestaCorrecta": ""
-    },
-    {
-      "id": 8,
-      "fecha": "Para que lo sepas",
+      "fecha": "",
       "titulo": "Eres preciosa",
       "ubicacion": "",
       "foto": "assets/fotos/restaurante.jpg",
@@ -145,12 +133,12 @@ const CONFIG = {
       "respuestaCorrecta": ""
     },
     {
-      "id": 9,
-      "fecha": "Segovia",
+      "id": 8,
+      "fecha": "",
       "titulo": "Un viajecillo un poquito más largo",
       "ubicacion": "",
       "foto": "assets/fotos/acueducto.jpg",
-      "textoDetras": "De Segovia, un viajecillo un poquito más largo.",
+      "textoDetras": "",
       "bloqueado": true,
       "preguntaDesbloqueo": "¿A qué ciudad fue nuestro viajecillo un poquito más largo?",
       "respuestaCorrecta": [
@@ -158,78 +146,78 @@ const CONFIG = {
       ]
     },
     {
-      "id": 10,
-      "fecha": "Solo para nosotros",
+      "id": 9,
+      "fecha": "",
       "titulo": "Por todas las veces prohibidas…",
       "ubicacion": "",
       "foto": "assets/fotos/cama.jpg",
-      "textoDetras": "Por todas las veces prohibidas…",
+      "textoDetras": "",
+      "bloqueado": false,
+      "preguntaDesbloqueo": "",
+      "respuestaCorrecta": ""
+    },
+    {
+      "id": 10,
+      "fecha": "",
+      "titulo": "Valencia",
+      "ubicacion": "",
+      "foto": "assets/fotos/valencia.jpg",
+      "textoDetras": "",
       "bloqueado": false,
       "preguntaDesbloqueo": "",
       "respuestaCorrecta": ""
     },
     {
       "id": 11,
-      "fecha": "Valencia",
-      "titulo": "Valencia",
+      "fecha": "",
+      "titulo": "Nuestro primer concierto 🎶",
       "ubicacion": "",
-      "foto": "assets/fotos/valencia.jpg",
-      "textoDetras": "Valencia.",
+      "foto": "assets/fotos/concierto.jpg",
+      "textoDetras": "",
       "bloqueado": false,
       "preguntaDesbloqueo": "",
       "respuestaCorrecta": ""
     },
     {
       "id": 12,
-      "fecha": "Nuestro primer concierto",
-      "titulo": "Nuestro primer concierto 🎶",
+      "fecha": "",
+      "titulo": "Valencia 2",
       "ubicacion": "",
-      "foto": "assets/fotos/concierto.jpg",
-      "textoDetras": "Nuestro primer concierto.",
+      "foto": "assets/fotos/valencia2.jpg",
+      "textoDetras": "",
       "bloqueado": false,
       "preguntaDesbloqueo": "",
       "respuestaCorrecta": ""
     },
     {
       "id": 13,
-      "fecha": "Valencia",
-      "titulo": "Valencia 2",
+      "fecha": "",
+      "titulo": "Nuestro primer eclipse 🌒",
       "ubicacion": "",
-      "foto": "assets/fotos/valencia2.jpg",
-      "textoDetras": "Valencia 2.",
+      "foto": "assets/fotos/eclipse.jpg",
+      "textoDetras": "",
       "bloqueado": false,
       "preguntaDesbloqueo": "",
       "respuestaCorrecta": ""
     },
     {
       "id": 14,
-      "fecha": "Mirando al cielo",
-      "titulo": "Nuestro primer eclipse 🌒",
-      "ubicacion": "",
-      "foto": "assets/fotos/eclipse.jpg",
-      "textoDetras": "Nuestro primer eclipse.",
-      "bloqueado": false,
-      "preguntaDesbloqueo": "",
-      "respuestaCorrecta": ""
-    },
-    {
-      "id": 15,
-      "fecha": "El campamento",
+      "fecha": "",
       "titulo": "Lo divertido que fue el campamento",
       "ubicacion": "",
       "foto": "assets/fotos/espejo-beso.jpg",
-      "textoDetras": "Y lo divertido que fue el campamento.",
+      "textoDetras": "",
       "bloqueado": false,
       "preguntaDesbloqueo": "",
       "respuestaCorrecta": ""
     },
     {
       "id": 99,
-      "fecha": "Nuestro próximo aniversario",
+      "fecha": "",
       "titulo": "Una sorpresa en el futuro ✨",
-      "ubicacion": "Donde tú quieras",
+      "ubicacion": "",
       "foto": "assets/fotos/pandas.jpg",
-      "textoDetras": "Este recuerdo se abre solo cuando llegue el día... 💙",
+      "textoDetras": "",
       "bloqueado": true,
       "desbloqueoFecha": "2027-12-10T00:00:00",
       "preguntaDesbloqueo": "",
@@ -238,42 +226,7 @@ const CONFIG = {
   ],
 
 
-  /* ══════════════ 3. MAPA DE RECUERDOS ══════════════════════════════════════
-     coords = [latitud, longitud]. Para sacarlas: en Google Maps, clic derecho sobre
-     el sitio → el primer número que aparece es "latitud, longitud".
-     ═══════════════════════════════════════════════════════════════════════════ */
-  lugaresMapa: [
-    {
-      "ciudad": "Segovia 💙",
-      "coords": [
-        40.9481,
-        -4.1184
-      ],
-      "descripcion": "Nuestro viajecillo un poquito más largo.",
-      "foto": "assets/fotos/acueducto.jpg"
-    },
-    {
-      "ciudad": "Villaviciosa ❤️",
-      "coords": [
-        40.3576,
-        -3.9002
-      ],
-      "descripcion": "Todas las veces de Villaviciosa.",
-      "foto": "assets/fotos/bus.jpg"
-    },
-    {
-      "ciudad": "Valencia ✈️",
-      "coords": [
-        39.4699,
-        -0.3763
-      ],
-      "descripcion": "Valencia, y Valencia 2.",
-      "foto": "assets/fotos/valencia2.jpg"
-    }
-  ],
-
-
-  /* ══════════════ 4. QUIZ DE LA RELACIÓN ════════════════════════════════════
+  /* ══════════════ 3. QUIZ DE LA RELACIÓN ════════════════════════════════════
      ✏️ EDITA · Las preguntas de ejemplo son de RELLENO: cámbialas por cosas reales.
      "correcta" = posición de la respuesta buena contando desde 0
         (0 = la primera, 1 = la segunda, 2 = la tercera, 3 = la cuarta).
@@ -283,10 +236,13 @@ const CONFIG = {
     subtitulo: "¿Cuánto recordamos de lo nuestro? ❤️💙",
     preguntas: [
       { pregunta: "¿Qué día empezamos a salir?", opciones: ["10 de diciembre de 2023", "10 de noviembre de 2023", "1 de enero de 2023", "10 de diciembre de 2022"], correcta: 0, explicacion: "El mejor día. 💙" },
+      { pregunta: "¿De qué color es el caballo blanco de Santiago?", opciones: ["Blanco", "Negro", "Marrón", "Gris"], correcta: 0, explicacion: "Esta era fácil. 😄" },
       { pregunta: "¿De qué animal era la máscara de la foto del zoo?", opciones: ["De un león", "De un elefante", "De un panda", "De una jirafa"], correcta: 1, explicacion: "Qué risa de día. 🐘" },
       { pregunta: "¿Qué llevábamos puesto iguales en el probador?", opciones: ["Camisetas", "Gorras", "Sudaderas", "Chubasqueros"], correcta: 2, explicacion: "Iguales, iguales. 😄" },
+      { pregunta: "¿Qué fruta es amarilla y se pela para comerla?", opciones: ["Manzana", "Plátano", "Uva", "Fresa"], correcta: 1, explicacion: "Plátano, claro. 🍌" },
       { pregunta: "¿Qué miramos juntos con unas gafas de cartón?", opciones: ["Un eclipse", "Un cometa", "La luna llena", "Un arcoíris"], correcta: 0, explicacion: "Nuestro primer eclipse. 🌒" },
       { pregunta: "¿Cuántos años cumplimos hoy?", opciones: ["1", "2", "3", "4"], correcta: 2, explicacion: "¡Tres años y los que quedan! ❤️" },
+      { pregunta: "¿Cuántos días tiene una semana?", opciones: ["5", "6", "7", "8"], correcta: 2, explicacion: "Siete, y contigo me saben a pocos. 😉" },
       { pregunta: "¿Qué es lo que más me gusta de ti?", opciones: ["Tu sonrisa", "Tu risa", "Tu forma de ser", "Todo, mi amor"], correcta: 3, explicacion: "Todo, absolutamente todo. ❤️" }
     ],
     // Mensajes según la nota (minimo = porcentaje de aciertos: 0, 0.5 = mitad, 0.8, 1 = todas)
@@ -301,7 +257,7 @@ const CONFIG = {
   },
 
 
-  /* ══════════════ 5. JUEGO DE LA CANASTA ════════════════════════════════════
+  /* ══════════════ 4. JUEGO DE LA CANASTA ════════════════════════════════════
      Aparece dentro de la pestaña Secreto, después de abrir la carta.
      Se arrastra hacia atrás para apuntar; la canasta cambia de sitio en cada tiro
      (posiciones en LEVELS, al principio de js/game.js). Si acierta {aciertosParaPremio}
@@ -322,7 +278,7 @@ const CONFIG = {
   },
 
 
-  /* ══════════════ 6. PAREJAS · juego de memoria (pestaña Juegos) ═══════════
+  /* ══════════════ 5. PAREJAS · juego de memoria (pestaña Juegos) ═══════════
      fichas: 6 u 8 elementos. Cada uno puede ser un emoji o una foto
      ("assets/fotos/mem1.jpg"). Con fotos vuestras queda mucho mejor.
      ═══════════════════════════════════════════════════════════════════════════ */
@@ -335,21 +291,22 @@ const CONFIG = {
   },
 
 
-  /* ══════════════ 7. RASCA Y GANA (pestaña Inicio) ═════════════════════════
+  /* ══════════════ 6. RASCA Y GANA (pestaña Inicio) ═════════════════════════
      Boleto sobrio, de lámina plateada. Hay que rascar casi toda la zona (82 %) para
      descubrirlo: se puede ajustar con SCRATCH_REVEAL al principio de js/scratch.js.
      ═══════════════════════════════════════════════════════════════════════════ */
   rascaYGana: {
     titulo: "Rasca para ver tu sorpresa",          // texto bajo el título de la sección
     textoCapa: "RASCA AQUÍ",                       // texto grabado sobre la lámina plateada
-    mensajeOculto: "TIENES UNA SORPRESA QUE RECLAMAR",   // ✏️ EDITA · la sorpresa
+    mensajeOculto: "TIENES UNA SORPRESA QUE RECLAMAR",
+    imagenSorpresa: "assets/sorpresa.jpg",         // ✏️ EDITA · imagen que se descubre al rascar ("" = solo el texto). Se puede tocar para verla grande y guardarla   // ✏️ EDITA · la sorpresa
     textoPista: "Rasca la zona plateada",          // texto bajo el boleto antes de rascar
     textoBoton: "Reclamar mi sorpresa",              // botón que sale al descubrir la sorpresa
     mensajeWhatsApp: "Hola, he rascado el boleto y tengo una sorpresa que reclamar 😊"   // ✏️ EDITA · mensaje que te llega por WhatsApp
   },
 
 
-  /* ══════════════ 8. SECRETO · contraseña y carta (pestaña Secreto) ═══════
+  /* ══════════════ 7. SECRETO · contraseña y carta (pestaña Secreto) ═══════
      La contraseña se compara SIN mayúsculas, tildes, espacios ni símbolos:
      "10/12/2023" y "10122023" cuentan igual. Pon todas las variantes que aceptes.
      ═══════════════════════════════════════════════════════════════════════════ */
@@ -368,22 +325,14 @@ const CONFIG = {
   },
 
 
-  /* ══════════════ 9. NOTA DEL DÍA (pestaña Inicio) ══════════════════════════
+  /* ══════════════ 8. NOTA DEL DÍA (pestaña Inicio) ══════════════════════════
      Cada día sale una distinta, por orden, y al acabar vuelve a empezar.
      Cuantas más pongas, más tarda en repetirse.
      ═══════════════════════════════════════════════════════════════════════════ */
-  notasDelDia: [                                // ✏️ EDITA
-    "Hoy también te elegiría a ti.",
-    "Gracias por hacerme la vida más fácil y más divertida.",
-    "Me gusta quien soy cuando estoy contigo.",
-    "Que sepas que hoy me he acordado de ti. Varias veces.",
-    "Mi plan favorito sigue siendo cualquiera en el que estés tú.",
-    "Estoy orgulloso de ti, aunque no te lo diga lo suficiente.",
-    "Lo mejor de mi día es contártelo."
-  ],
+  notasDelDia: [],                              // ✏️ EDITA · vacío = no se muestra la nota
 
 
-  /* ══════════════ 10. NOSOTROS EN NÚMEROS (pestaña Inicio) ═══════════════════
+  /* ══════════════ 9. NOSOTROS EN NÚMEROS (pestaña Inicio) ═══════════════════
      Los días, horas y fines de semana se calculan solos con fechaInicio.
      Aquí añades los tuyos: valor (número o texto corto) + lo que significa.
      ═══════════════════════════════════════════════════════════════════════════ */
@@ -393,17 +342,13 @@ const CONFIG = {
   ],
 
 
-  /* ══════════════ 11. ÁLBUM (pestaña Historia) ══════════════════════════════
+  /* ══════════════ 10. ÁLBUM (pestaña Historia) ══════════════════════════════
      Todas las fotos que quieras, con un pie opcional. Lista vacía [] = no se muestra.
      ═══════════════════════════════════════════════════════════════════════════ */
   galeria: [
     {
       "foto": "assets/fotos/colegio.jpg",
       "pie": "Tenerte en mi galería"
-    },
-    {
-      "foto": "assets/fotos/parque.jpg",
-      "pie": "En mi pueblo"
     },
     {
       "foto": "assets/fotos/merienda.jpg",
@@ -472,7 +417,7 @@ const CONFIG = {
   ],
 
 
-  /* ══════════════ 12. SORPRESA FINAL (pestaña Inicio → «Tu regalo») ═════════
+  /* ══════════════ 11. SORPRESA FINAL (pestaña Inicio → «Tu regalo») ═════════
      Se desbloquea cuando ella completa todas las sorpresas de la web.
      ═══════════════════════════════════════════════════════════════════════════ */
   final: {

@@ -136,3 +136,9 @@ body.night .num-val{color:#bae6fd}body.night .num-card.n1 .num-val{color:#fda4af
 .tabbar-inner{grid-template-columns:repeat(4,1fr);max-width:23rem}
 .tab-ind{width:calc((100% - 12px)/4)}
 @media (min-width:1024px){.tabbar-inner{max-width:26rem}}
+
+/* Recuerdo sin texto detrás: solo la foto */
+.flip.single{cursor:default;height:auto;max-height:84vh}
+.flip.single .flip-inner{transform:none!important}
+.flip.single .face.front{position:relative;max-height:84vh}
+.flip.single .face.front .photo{flex:none;height:min(60vh,26rem)}

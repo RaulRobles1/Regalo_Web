@@ -1,6 +1,9 @@
 /* Arranque: intro del sobre y render de todos los módulos */
 (function boot() {
-  if (/[?&]reset\b/.test(location.search)) store.clear();   // abre index.html?reset para volver a empezar
+  if (/[?&]reset\b/.test(location.search)) {                // abre la web con ?reset para volver a empezar
+    store.clear();
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* file:// */ }   // quita ?reset para que no se borre en cada recarga
+  }
 
   initShell();
   FX.init();
@@ -8,7 +11,6 @@
   applyTheme();
   renderTimeline();
   if (typeof renderMore === 'function') renderMore();
-  renderPlaces();
   if (typeof renderPlay === 'function') renderPlay();
   if (typeof renderQuiz === 'function') renderQuiz();
   if (typeof renderGame === 'function') renderGame();

@@ -16,7 +16,7 @@ Todo lo personal (nombres, fotos, textos, quiz, contraseña…) se cambia en **u
 | Pestaña | Qué tiene |
 |---|---|
 | 💙 Inicio | Contador, nota del día, **«Tu regalo»** (lista de sorpresas por descubrir y sorpresa final) y números |
-| 📸 Historia | Línea temporal de polaroids, mapa y álbum de fotos |
+| 📸 Historia | Línea temporal de polaroids y álbum de fotos |
 | 🎮 Juegos | Quiz, parejas (memoria) y rasca y gana |
 | 🔐 Secreto | Carta con contraseña y, al abrirla, el juego de la canasta |
 
@@ -48,17 +48,16 @@ Todo está en **`js/config.js`**. Está dividido en secciones numeradas (puedes 
 | Título y frases de la portada | `1. DATOS DE LA PAREJA` | `tituloHeader`, `fraseHeader`, `fraseContador` |
 | Las polaroids (fotos, fechas, cartas de detrás) | `2. RECUERDOS` | `foto`, `fecha`, `titulo`, `ubicacion`, `textoDetras` |
 | Bloquear un recuerdo con pregunta o con fecha | `2. RECUERDOS` | `bloqueado`, `preguntaDesbloqueo`, `respuestaCorrecta`, `desbloqueoFecha` |
-| Lugares del mapa | `3. MAPA DE RECUERDOS` | `ciudad`, `coords` `[latitud, longitud]`, `descripcion`, `foto` |
-| Preguntas del quiz y mensajes finales | `4. QUIZ DE LA RELACIÓN` | `preguntas`, `resultados`, `premio` |
-| El juego de la canasta (nº de tiros, premio, mensaje) | `5. JUEGO DE LA CANASTA` | `tiros`, `aciertosParaPremio`, `textoPremio`, `mensajeWhatsApp` |
-| La sorpresa del rasca y gana | `7. RASCA Y GANA` | `mensajeOculto` |
-| **Contraseña del secreto**, pista y carta | `8. SECRETO` | `passwordsValidas`, `pista`, `pistaExtra`, `mensajeSecreto`, `fotoSecreta` |
+| Preguntas del quiz y mensajes finales | `3. QUIZ DE LA RELACIÓN` | `preguntas`, `resultados`, `premio` |
+| El juego de la canasta (nº de tiros, premio, mensaje) | `4. JUEGO DE LA CANASTA` | `tiros`, `aciertosParaPremio`, `textoPremio`, `mensajeWhatsApp` |
+| La sorpresa del rasca y gana (texto e imagen) | `6. RASCA Y GANA` | `mensajeOculto`, `imagenSorpresa` |
+| **Contraseña del secreto**, pista y carta | `7. SECRETO` | `passwordsValidas`, `pista`, `pistaExtra`, `mensajeSecreto`, `fotoSecreta` |
 | La foto redonda de la portada | `1. DATOS DE LA PAREJA` | `fotoPortada` (`""` = sin foto) |
-| Las fichas del juego de parejas | `6. PAREJAS` | `memoria.fichas` (emojis o fotos) |
-| Las fotos del álbum | `11. ÁLBUM` | `galeria`: `foto`, `pie` |
-| La nota que sale cada día en Inicio | `9. NOTA DEL DÍA` | `notasDelDia` (una frase por línea) |
-| Los números de «Nosotros en números» | `10. NOSOTROS EN NÚMEROS` | `numeros` (los días y horas se calculan solos) |
-| El mensaje de la sorpresa final | `12. SORPRESA FINAL` | `final.mensaje`, `final.mensajeWhatsApp` |
+| Las fichas del juego de parejas | `5. PAREJAS` | `memoria.fichas` (emojis o fotos) |
+| Las fotos del álbum | `10. ÁLBUM` | `galeria`: `foto`, `pie` |
+| La nota que sale cada día en Inicio | `8. NOTA DEL DÍA` | `notasDelDia` (una frase por línea) |
+| Los números de «Nosotros en números» | `9. NOSOTROS EN NÚMEROS` | `numeros` (los días y horas se calculan solos) |
+| El mensaje de la sorpresa final | `11. SORPRESA FINAL` | `final.mensaje`, `final.mensajeWhatsApp` |
 | Colores, tamaños, animaciones | `css/` | (solo si quieres cambiar el diseño) |
 
 Reglas para no romper nada al editar a mano:
@@ -82,7 +81,6 @@ Reglas para no romper nada al editar a mano:
 | Foto de… | Campo |
 |---|---|
 | Cada polaroid de la línea temporal | `recuerdosTimeline[…].foto` |
-| Cada lugar del mapa | `lugaresMapa[…].foto` |
 | Carta secreta | `easterEgg.fotoSecreta` |
 | Pelota del juego (opcional, vacío = balón dibujado) | `juego.pelotaImg` |
 | Portada (foto redonda) | `pareja.fotoPortada` |
@@ -107,9 +105,20 @@ Reglas para no romper nada al editar a mano:
 
 ## 4. Ver los cambios en tu ordenador
 
-- Abre `index.html` con doble clic. Casi todo funciona sin internet; solo lo necesitan las letras bonitas, el fondo del mapa y las fotos de relleno.
+- Abre `index.html` con doble clic. Casi todo funciona sin internet; solo lo necesitan las letras bonitas, y las fotos de relleno.
 - Si la web "recuerda" cosas de pruebas anteriores (secreto abierto, juegos completados…), añade `?reset` al final de la dirección: `index.html?reset`.
 - La intro del sobre solo sale la primera vez; con `?reset` vuelve a salir.
+
+---
+
+## 4b. Dársela limpia (sin nada hecho)
+
+Todo lo que se va desbloqueando (recuerdos abiertos, quiz, secreto, juegos, sobre ya abierto…) se guarda **solo en el navegador del móvil donde se abre la web**, no en internet. Por eso:
+
+- **Tus pruebas no la afectan.** Lo que abras tú en tu móvil o tu ordenador no cambia nada en el suyo. Cuando ella abra el enlace por primera vez, verá el sobre y todo bloqueado.
+- **Si ella ya la ha abierto** (o la probaste en su móvil): en su móvil abre una vez `https://raulrobles1.github.io/Regalo_Web/?reset` y luego entra con el enlace normal. El `?reset` borra el progreso y se quita solo de la dirección.
+- **Probarla tú sin ensuciar tu móvil:** usa una pestaña de incógnito, o añade `?reset` al enlace antes de dársela.
+- **Antes de dársela:** abre el enlace en una ventana de incógnito de tu móvil y comprueba que sale el sobre. Si sale, está limpia.
 
 ---
 
@@ -153,5 +162,4 @@ Para usar GitHub Pages gratis el repositorio tiene que ser **público**: cualqui
 | Sale un corazón en vez de mi foto | Ruta mal escrita o mayúsculas distintas |
 | Cambié el `config.js` y no se nota | El editor visual guardó el mismo campo en `config.local.js` (gana ese). Vacíalo: `window.CONFIG_LOCAL = {};` |
 | No veo los cambios publicados | Espera 1–2 min y `Ctrl+F5` |
-| El mapa sale gris | Falta internet o recarga la pestaña Mapa |
 | El WhatsApp abre un chat raro | Revisa `telefonoWhatsapp`: solo números, con prefijo, sin `+` |

@@ -141,7 +141,6 @@ function showTab(name) {
   window.scrollTo({ top: 0 });
   try { history.replaceState(null, '', name === 'home' ? location.pathname + location.search : '#' + name); } catch (e) { /* file:// */ }
   observeReveals();
-  if (name === 'historia' && typeof initMap === 'function') initMap();
 }
 
 /* ---------- Modal ---------- */
